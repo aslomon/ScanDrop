@@ -1,0 +1,17 @@
+.build/
+.swiftpm/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.pdf
+*.sqlite*
+*.app/
+.local/
+.env
+.env.*
+*.gguf
+*.mlmodelc/
+*.p12
+*.mobileprovision
+*.dmg
+*.zip

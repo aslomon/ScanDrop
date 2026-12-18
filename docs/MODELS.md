@@ -1,0 +1,23 @@
+# Choosing models on a household Mac
+
+Version 0.8.0, 18 December 2026. A scan should reach a folder even when model services are unavailable. OCR, exact text retrieval, duplicate protection and explicit filing rules remain independent. Models provide suggestions. Verify dates, amounts and recipients on the actual page.
+
+## Settings
+
+- **On this Mac** separates text summaries, semantic search and page fields. Automatic text selection checks the installed files, runtime, physical RAM and free disk before inference. It prefers LFM3, then Qwen3.5 4B and 2B. Below 4 GiB free or with unknown capacity it tries the 2B fallback first. Manually chosen models stay pinned. There is no live RAM pressure forecast.
+- New libraries prefer EmbeddingGemma 2, Qwen3 Embedding and Nomic in that order. Save a search model and refresh the index for existing scans. Vectors are scoped to model ID even when two encoders share a dimension. A refresh retains the original PDF and earlier summaries. Check progress for skipped items.
+- **Model catalog** shows hardware recommendations, runtime, installed state and sizes. The catalog is curated in [LocalModelCatalog.swift](../Sources/ScanCore/LocalModelCatalog.swift). Downloads require explicit action, check available space, stream to private staging, verify size and SHA-256, then publish without overwriting existing weights. Installed status checks file sizes. Updating the catalog requires a reviewed revision and digest. Files live under `~/.local/share/ScanDrop/Models`. Model and runtime licenses are separate from the app.
+- For automatic field extraction, enable the first text-bearing page of new scans. To inspect another page, open Details. Checkmarks mean a string was also found in the recognized text. They cannot establish its role. Matching fields can fill missing name parts on request. Image predictions never authorize a filing.
+- **OpenAI API** accepts a key separately from local settings. A user-initiated list request obtains model IDs. Availability depends on the account and support for structured outputs. A manual review previews up to 12,000 UTF-8 bytes of one page. Only confirmation sends the shown text to the [Responses API](https://developers.openai.com/api/docs/guides/structured-outputs) with storage disabled. Provider processing and retention terms still apply. Automatic scans have no cloud fallback.
+
+## Local observations
+
+Apple M4, 16 GB, local llama.cpp. No private documents in the comparisons. Each text run included model startup. These are short exploratory runs with three synthetic examples, not population accuracy or throughput estimates.
+
+| Task | Evidence | Decision |
+| --- | --- | --- |
+| Summaries | German heating maintenance invoice, library pickup notice, French bicycle repair estimate. [Liquid LFM3 1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) took 5.7 seconds for all three and kept the essential distinctions, with awkward German. Qwen3.5 2B described installation instead of maintenance. [Qwen3.5 4B](https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF) called the estimate an invoice. A subsequent guarded run took 11.6 seconds and returned source text for the estimate. | Prefer LFM3. Keep larger Qwen as a manual alternative. Fall back to quotes for selected conflicts and unsupported multi-digit numbers. |
+| Retrieval | Three German paraphrases about the heating work, library card and tire price. Ranking by cosine alone put the intended page first for 1 of 3 with the previous Nomic integration, 3 of 3 with [Qwen3 Embedding 0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) and 3 of 3 with [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2). | Prefer the smaller of the two ties at 310 MB. This comparison excludes the lexical ranking stage. |
+| Visual fields | [Granite Vision 5.0 4B](https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF) with a separate projector initially merged the subject and number. A revised [schema prompt](https://huggingface.co/ibm-granite/granite-vision-5.0-4b#key-value-pair-extraction-kvp) recovered six printed fields including issue date and left the absent amount blank. The French estimate yielded four suggestions but missed the document type. Each page took about nine seconds. | Use the first text page only for unattended suggestions. Retain the original and the independent OCR path. |
+
+A recent large model can exceed this machine's comfortable working set. For example, 35 billion parameters at four bits each already take about 17.5 GB before runtime, context and macOS. Sparse activation does not remove the need for the other weights. See [Qwen4](https://github.com/QwenLM/Qwen4). These choices are limited to the models and runtime tested here.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanDrop — From scanner to Finder</title>
+<meta name="description" content="An open-source Mac menu bar app that turns scans into searchable PDFs, files them in your Finder folders and keeps the originals.">
+<meta name="theme-color" content="#fafaf6">
+<meta property="og:title" content="ScanDrop · Scan it once. Find it later.">
+<meta property="og:description" content="Searchable PDFs in your own Finder folders. Open source for macOS.">
+<meta property="og:image" content="https://aslomon.github.io/ScanDrop/icon.png">
+<link rel="canonical" href="https://aslomon.github.io/ScanDrop/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img width="46" height="46" src="icon.png" alt="">ScanDrop</a>
+  <nav aria-label="Main">
+    <a class="secondary" href="#workflow">How it works</a>
+    <a class="secondary" href="#scanners">Scanners</a>
+    <a class="git" href="https://github.com/aslomon/ScanDrop">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="intro">
+    <p class="eyebrow"><span class="dot"></span> Open source for macOS</p>
+    <h1 id="headline">Scan it once.<br><em>Find it later.</em></h1>
+    <p class="lead">ScanDrop lives in your Mac’s menu bar. It turns scans into searchable PDFs, keeps the originals and files each copy in the Finder folder you choose.</p>
+    <div class="links">
+      <a class="button" href="#install">Build on your Mac <span aria-hidden="true">↓</span></a>
+      <a class="plain" href="https://github.com/aslomon/ScanDrop#readme">Read the guide <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="meta">macOS 26+ &nbsp;·&nbsp; Swift 6.2 &nbsp;·&nbsp; Apache 2.0</p>
+  </div>
+  <div class="example" role="group" aria-label="Interactive filing example">
+    <div class="art" aria-hidden="true">
+      <div class="back"></div>
+      <div class="sheet"></div>
+      <div class="bill">
+        <div class="supplier">
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ffbf52"/><path d="M18 4 7 18h8l-1 10 11-15h-8z" fill="#452901"/></svg>
+          Solis Electric
+        </div>
+        <div class="invoice"><b>Electricity bill</b><span>INV–0428</span></div>
+        <div class="rule"></div>
+        <div class="usage"><strong>€86.40</strong>
+          <svg width="100" height="40" viewBox="0 0 100 40" fill="none" stroke="#90cfc0" stroke-width="5">
+            <path d="M4 40V26M13 40V16M22 40V13M31 40V7M40 40V14M49 40V21M58 40V28M67 40V24M76 40V19M85 40V10"/><path d="M94 40V4" stroke="#087b72"/>
+          </svg>
+        </div>
+        <div class="lines"></div>
+      </div>
+      <div class="beam"></div>
+      <div class="front">
+        <span class="tab">Household bills</span>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V7q0-4 4-4h6m14 0h6q4 0 4 4v6M3 27v6q0 4 4 4h6m14 0h6q4 0 4-4v-6M11 14h18m-18 6h18m-18 6h11"/></svg>
+      </div>
+    </div>
+    <div class="action">
+      <div aria-live="polite" aria-atomic="true">
+        <span class="kicker" id="state">Example · 1 scan waiting</span>
+        <span class="choice"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5V3a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM2 7h16"/></svg>
+        <label for="destination" class="sr">Example destination</label>
+        <select id="destination"><option>Household bills</option><option>Home office</option><option>Taxes</option></select>
+        <span id="receipt" hidden></span></span>
+      </div>
+      <button id="file" class="button" type="button">File bill →</button>
+    </div>
+    <noscript>Enable JavaScript to try filing this sample bill.</noscript>
+  </div>
+</section>
+<section class="wrap workflow" id="workflow" aria-label="How it works">
+  <article>
+    <svg viewBox="0 0 32 32"><path d="M4 9V5h5m14 0h5v4M4 23v4h5m14 0h5v-4M2 16h28m-20-4V8h12v4M10 20v4h12v-4"/></svg>
+    <h2>Keep every original.</h2>
+    <p>Drop a PDF into your inbox. Apple Vision reads image-only pages on your Mac. A searchable copy goes to Finder, and the original stays where it arrived.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 32 32"><path d="M3 12V6q0-2 2-2h8l4 4h10q2 0 2 2v3M4 27l-1-13h26l-1 13zM12 20l3 3 6-6"/></svg>
+    <h2>File the next one for me.</h2>
+    <p>Pick a folder for this month’s bill. Preview a rule for the same supplier and document type, then turn it on. Unclear matches wait for your review.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="10"/><path d="m21 21 8 8M9 12h10M9 16h6"/></svg>
+    <h2>Go straight to the page.</h2>
+    <p>Months later, type the invoice number and open the matching page. History shows where the file went, why it went there and how to undo the filing.</p>
+  </article>
+</section>
+<section class="wrap install" id="install">
+  <div>
+    <p class="eyebrow">Public preview · 0.8.0</p>
+    <h2>Try it with <em>one bill.</em></h2>
+    <p>Build from source with the Xcode command line tools. Open <strong>Overview → Trial Run</strong> to send the same sample invoice twice and see one filed copy. You can try it without a scanner.</p>
+  </div>
+  <div class="terminal">
+    <div><span>Terminal</span><button type="button" id="copy">Copy commands</button></div>
+    <pre tabindex="0"><code>git clone https://github.com/aslomon/ScanDrop.git
+cd ScanDrop
+./scripts/run.sh</code></pre>
+  </div>
+</section>
+<section id="scanners" class="wrap questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">Before you scan</h2>
+  <div>
+    <details><summary>Will it work with my scanner?</summary>
+      <p>Start with a scanner that can deliver PDFs to a folder, or use a compatible device through macOS Image Capture. ScanDrop also accepts existing PDFs. <a href="https://github.com/aslomon/ScanDrop/blob/main/docs/BRANDS.md">Check the scanner guides ↗</a></p>
+    </details>
+    <details><summary>Can I scan without opening ScanSnap Home?</summary>
+      <p>On an iX1600 we received a two-sided PDF directly over Wi-Fi while the Home window and its receiver were stopped. Setup still uses vendor software. Use a restricted share on a trusted network because this scanner lacks SMB encryption. <a href="https://github.com/aslomon/ScanDrop/blob/main/docs/SCANSNAP.md">Check your model ↗</a></p>
+    </details>
+    <details><summary>What happens if I scan twice?</summary>
+      <p>ScanDrop links an identical PDF to its first delivery, even under a different name. A fresh scan can have different bytes. Flagged lookalikes wait for review.</p>
+    </details>
+    <details><summary>Does my paperwork leave my Mac?</summary>
+      <p>OCR, search and filing run locally. Local models are optional. An OpenAI request needs your confirmation for the selected page text. Cloud folders can sync files through their own provider. <a href="https://github.com/aslomon/ScanDrop/blob/main/docs/MODELS.md">Explore the models ↗</a></p>
+    </details>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">ScanDrop</a><a href="https://github.com/aslomon">By @aslomon</a><a href="https://github.com/aslomon/ScanDrop/blob/main/LICENSE">Apache 2.0</a></footer>
+</body>
+</html>
