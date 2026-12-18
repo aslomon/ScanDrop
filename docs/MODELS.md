@@ -1,6 +1,6 @@
 # Choosing models on a household Mac
 
-Version 0.8.0, 18 December 2026. A scan should reach a folder even when model services are unavailable. OCR, exact text retrieval, duplicate protection and explicit filing rules remain independent. Models provide suggestions. Verify dates, amounts and recipients on the actual page.
+Version 0.8.1, 18 December 2026. A scan should reach a folder even when model services are unavailable. OCR, exact text retrieval, duplicate protection and explicit filing rules remain independent. Models provide suggestions. Verify dates, amounts and recipients on the actual page.
 
 ## Settings
 

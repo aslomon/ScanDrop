@@ -204,8 +204,9 @@ private struct TrialDirectory {
     private let identity: stat
 
     init() throws {
-        let manager = FileManager.default
-        parent = manager.temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
+        // The system temporary URL can start with /var, a symlink rejected by anchored publication.
+        let cache = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        parent = cache.resolvingSymlinksInPath().standardizedFileURL
         root = parent.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         guard mkdir(root.path, 0o700) == 0 else {
             throw Problem(L("Der lokale Testordner konnte nicht erstellt werden."))

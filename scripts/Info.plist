@@ -8,8 +8,8 @@
     <key>CFBundleName</key><string>ScanDrop</string>
     <key>CFBundleDisplayName</key><string>ScanDrop</string>
     <key>CFBundleDevelopmentRegion</key><string>de</string>
-    <key>CFBundleVersion</key><string>13</string>
-    <key>CFBundleShortVersionString</key><string>0.8.0</string>
+    <key>CFBundleVersion</key><string>14</string>
+    <key>CFBundleShortVersionString</key><string>0.8.1</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>ScanDrop sucht auf Wunsch nach Scannern, die sich im lokalen Netz über Bonjour melden.</string>
     <key>NSBonjourServices</key>

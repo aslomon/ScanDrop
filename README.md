@@ -12,7 +12,7 @@
 
 ScanDrop is a SwiftUI menu bar app that turns incoming scans into searchable PDFs. It keeps the original, files a copy in a Finder folder you choose and shows you where it went. When the destination is unclear, a small preview appears in the corner of your screen.
 
-**0.8.0 · Public preview · macOS 26+ · Apache 2.0**<br>
+**0.8.1 · Public preview · macOS 26+ · Apache 2.0**<br>
 Available in English, German, French and Simplified Chinese.
 
 ## A bill comes in
